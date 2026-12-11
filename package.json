@@ -11,11 +11,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-cortexm.git"
+    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack.git"
   },
-  "homepage": "https://github.com/micro-os-plus/micro-os-plus-iii-cortexm",
+  "homepage": "https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack",
   "bugs": {
-    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-cortexm/issues"
+    "url": "https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/issues"
   },
   "keywords": [
     "xpack",

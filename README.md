@@ -1,13 +1,13 @@
-[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-iii-cortexm)](https://github.com/micro-os-plus/micro-os-plus-iii-cortexm/blob/xpack/package.json)
-[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-cortexm)](https://github.com/micro-os-plus/micro-os-plus-iii-cortexm/tags/)
-[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-cortexm)](https://github.com/micro-os-plus/micro-os-plus-iii-cortexm/blob/xpack/LICENSE)
+[![GitHub package.json version](https://img.shields.io/github/package-json/v/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/blob/xpack/package.json)
+[![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/tags/)
+[![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/blob/xpack/LICENSE)
 
 # A source code library with the µOS++ Cortex-M port (an xpm/npm package)
 
 This project provides support for running µOS++ on Cortex-M devices.
 
 The open-source project is hosted on GitHub as
-[micro-os-plus/micro-os-plus-iii-cortexm](https://github.com/micro-os-plus/micro-os-plus-iii-cortexm).
+[micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack).
 
 ## Maintainer info
 
@@ -60,7 +60,7 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/micro-os-plus-iii-cortexm#v1.2.0 --save-dev --copy
+xpm install github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v1.2.0 --save-dev --copy
 
 ls -l xpacks/@micro-os-plus/micro-os-plus-iii-cortexm
 ```
@@ -90,7 +90,7 @@ cd my-project
 git init # Unless already a Git project
 mkdir -p xpacks
 
-git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-cortexm.git \
+git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack.git \
   xpacks/@micro-os-plus/micro-os-plus-iii-cortexm
 ```
 
