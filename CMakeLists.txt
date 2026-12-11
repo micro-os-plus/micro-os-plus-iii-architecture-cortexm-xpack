@@ -23,54 +23,54 @@
 ## Preamble ##
 
 # https://cmake.org/cmake/help/v3.20/
-cmake_minimum_required(VERSION 3.20)
+cmake_minimum_required (VERSION 3.20)
 
-project(micro-os-plus-iii-cortexm
-  DESCRIPTION "µOS++ Cortex-M port"
-)
+project (micro-os-plus-iii-cortexm DESCRIPTION "µOS++ Cortex-M port")
 
-if(COMMAND xpack_get_package_name_and_version)
-  xpack_get_package_name_and_version("${CMAKE_CURRENT_SOURCE_DIR}/package.json")
-  message(VERBOSE "Processing xPack ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}...")
-endif()
+if (COMMAND xpack_get_package_name_and_version)
+  xpack_get_package_name_and_version (
+    "${CMAKE_CURRENT_SOURCE_DIR}/package.json"
+  )
+  message (VERBOSE
+           "Processing xPack ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 ## The project library definitions ##
 
-add_library(micro-os-plus-iii-cortexm-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (micro-os-plus-iii-cortexm-interface INTERFACE EXCLUDE_FROM_ALL)
 
 # -----------------------------------------------------------------------------
 # Target settings.
 
-target_include_directories(micro-os-plus-iii-cortexm-interface INTERFACE
-  "include"
+target_include_directories (
+  micro-os-plus-iii-cortexm-interface INTERFACE "include"
 )
 
-target_sources(micro-os-plus-iii-cortexm-interface INTERFACE
-  src/rtos/os-core.cpp
+target_sources (
+  micro-os-plus-iii-cortexm-interface INTERFACE src/rtos/os-core.cpp
 )
 
-target_compile_definitions(micro-os-plus-iii-cortexm-interface INTERFACE
-  # None.
-)
+target_compile_definitions (micro-os-plus-iii-cortexm-interface INTERFACE)
 
-target_compile_options(micro-os-plus-iii-cortexm-interface INTERFACE
-  # None.
-)
+target_compile_options (micro-os-plus-iii-cortexm-interface INTERFACE)
 
-target_link_libraries(micro-os-plus-iii-cortexm-interface INTERFACE
-  # None.
-)
+target_link_libraries (micro-os-plus-iii-cortexm-interface INTERFACE)
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists(micro-os-plus-iii-cortexm-interface)
-endif()
+  xpack_display_target_lists (micro-os-plus-iii-cortexm-interface)
+endif ()
 
 # -----------------------------------------------------------------------------
 # Aliases.
 
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
-add_library(micro-os-plus::iii-cortexm ALIAS micro-os-plus-iii-cortexm-interface)
-message(VERBOSE "> micro-os-plus::iii-cortexm -> micro-os-plus-iii-cortexm-interface")
+add_library (
+  micro-os-plus::iii-cortexm ALIAS micro-os-plus-iii-cortexm-interface
+)
+message (VERBOSE
+         "> micro-os-plus::iii-cortexm -> micro-os-plus-iii-cortexm-interface"
+)
 
 # -----------------------------------------------------------------------------
