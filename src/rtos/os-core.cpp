@@ -413,12 +413,13 @@ namespace os
         set_thread_stack_limit (rtos::thread* th)
         {
 #if (__ARM_ARCH >= 8)
-          uint32_t limit = (static_cast<uint32_t> (reinterpret_cast<uintptr_t> (
-                                th->stack ().bottom ()))
-                            + static_cast<uint32_t> (
-                                sizeof (rtos::thread::stack::element_t))
-                            + 7U)
-                           & ~7U;
+          uint32_t limit
+              = (static_cast<uint32_t> (
+                     reinterpret_cast<uintptr_t> (th->stack ().bottom ()))
+                 + static_cast<uint32_t> (
+                     sizeof (rtos::thread::stack::element_t))
+                 + 7U)
+                & ~7U;
           __asm__ volatile ("msr psplim, %0" : : "r"(limit) :);
 #else
           (void)th;

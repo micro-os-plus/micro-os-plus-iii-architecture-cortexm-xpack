@@ -140,10 +140,10 @@ namespace os
 #if (__ARM_ARCH >= 8)
           // The low 3 bits of MSPLIM are ignored; round up, to never
           // allow more than the stack area.
-          uint32_t limit = (static_cast<uint32_t> (
-                                reinterpret_cast<uintptr_t> (bottom))
-                            + 7U)
-                           & ~7U;
+          uint32_t limit
+              = (static_cast<uint32_t> (reinterpret_cast<uintptr_t> (bottom))
+                 + 7U)
+                & ~7U;
           __asm__ volatile ("msr msplim, %0" : : "r"(limit) :);
 // Mainline: v8-M Main, v8.1-M (M33, M55, M85).
 #if (__ARM_ARCH_ISA_THUMB == 2)
