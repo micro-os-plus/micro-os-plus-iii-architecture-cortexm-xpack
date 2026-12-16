@@ -33,18 +33,21 @@ if (COMMAND xpack_get_package_name_and_version)
   xpack_get_package_name_and_version (
     "${CMAKE_CURRENT_SOURCE_DIR}/package.json"
   )
-  message (VERBOSE
-           "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
+  message (
+    VERBOSE
+    "Processing xpm package ${PACKAGE_JSON_NAME}@${PACKAGE_JSON_VERSION}..."
   )
 endif ()
 
 # -----------------------------------------------------------------------------
 
-if(CMAKE_VERSION VERSION_LESS 3.20)
-  message(FATAL_ERROR
-    "micro-os-plus-micro-os-plus-iii-cortexm requires CMake 3.20 or later;"
-    "found ${CMAKE_VERSION}")
-endif()
+if (CMAKE_VERSION VERSION_LESS 3.20)
+  message (
+    FATAL_ERROR
+      "micro-os-plus-micro-os-plus-iii-cortexm requires CMake 3.20 or later;"
+      "found ${CMAKE_VERSION}"
+  )
+endif ()
 
 # -----------------------------------------------------------------------------
 
@@ -63,15 +66,20 @@ endif()
 # The XCDL definitions are split into two libraries, one public and one private.
 
 # The public part.
-add_library (micro-os-plus-iii-architecture-cortexm-public-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-iii-architecture-cortexm-public-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 target_include_directories (
-  micro-os-plus-iii-architecture-cortexm-public-interface 
-  INTERFACE "include"
+  micro-os-plus-iii-architecture-cortexm-public-interface INTERFACE "include"
 )
 
 # The private part.
-add_library (micro-os-plus-iii-architecture-cortexm-private-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-iii-architecture-cortexm-private-interface INTERFACE
+  EXCLUDE_FROM_ALL
+)
 
 target_sources (
   micro-os-plus-iii-architecture-cortexm-private-interface
@@ -79,17 +87,23 @@ target_sources (
 )
 
 # The full interface library.
-add_library(micro-os-plus-iii-architecture-cortexm-interface INTERFACE EXCLUDE_FROM_ALL)
+add_library (
+  micro-os-plus-iii-architecture-cortexm-interface INTERFACE EXCLUDE_FROM_ALL
+)
 
-target_link_libraries(micro-os-plus-iii-architecture-cortexm-interface
-  INTERFACE
-    micro-os-plus-iii-architecture-cortexm-public-interface
-    micro-os-plus-iii-architecture-cortexm-private-interface
+target_link_libraries (
+  micro-os-plus-iii-architecture-cortexm-interface
+  INTERFACE micro-os-plus-iii-architecture-cortexm-public-interface
+            micro-os-plus-iii-architecture-cortexm-private-interface
 )
 
 if (COMMAND xpack_display_target_lists)
-  xpack_display_target_lists (micro-os-plus-iii-architecture-cortexm-public-interface)
-  xpack_display_target_lists (micro-os-plus-iii-architecture-cortexm-private-interface)
+  xpack_display_target_lists (
+    micro-os-plus-iii-architecture-cortexm-public-interface
+  )
+  xpack_display_target_lists (
+    micro-os-plus-iii-architecture-cortexm-private-interface
+  )
   xpack_display_target_lists (micro-os-plus-iii-architecture-cortexm-interface)
 endif ()
 
@@ -106,7 +120,8 @@ endif ()
 # itself.
 # https://cmake.org/cmake/help/v3.20/command/add_library.html#alias-libraries
 add_library (
-  micro-os-plus::iii-architecture-cortexm ALIAS micro-os-plus-iii-architecture-cortexm-interface
+  micro-os-plus::iii-architecture-cortexm ALIAS
+  micro-os-plus-iii-architecture-cortexm-interface
 )
 message (
   VERBOSE
