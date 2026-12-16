@@ -1,0 +1,20 @@
+{
+  "descriptiveName": "Cortex-M Architecture",
+  "permalinkName": "micro-os-plus-iii-cortexm",
+  "preferredName": "Cortex-M Architecture",
+  "githubActionsNodeVersions": [
+    "24"
+  ],
+  "githubActionsOses": [
+    "ubuntu-24.04",
+    "ubuntu-24.04-arm",
+    "macos-15-intel",
+    "macos-15",
+    "windows-2025"
+  ],
+  "githubActionsXpmVersions": [
+    "0.23.2"
+  ],
+  "skipCiTests": true,
+  "skipMeson": true
+}
