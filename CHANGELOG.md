@@ -6,6 +6,28 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-16
+
+* v2.0.0
+* **breaking**: the CMake target `micro-os-plus::iii-cortexm` is renamed
+  to `micro-os-plus::iii-architecture-cortexm`
+* 110688c README: update for version 2.0.0
+* 7d69c80 rename the CMake target to iii-architecture
+* f143511 .claude: add the project facts
+* 8c6fe20 regenerate top commons
+
+## 2026-12-11
+
+* fb95ce6 use the name of the xpack repository
+* 2a9fdc2 README-MAINTAINER.md: update the release procedure
+* e6c5e9c reformat with clang-format
+* 1817157 update the copyright notices to 2026
+* 7698ac6 CMakeLists.txt: reformat
+
+## 2026-12-08
+
+* d17b755 package-lock.json: add
+
 ## 2026-11-28
 
 * v1.2.0
