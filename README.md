@@ -60,7 +60,7 @@ This source code library can be installed as a sub-folder below `xpacks` with:
 cd my-project
 xpm init # Add a package.json if not already present
 
-xpm install github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v1.2.0 --save-dev --copy
+xpm install github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v2.0.0 --save-dev --copy
 
 ls -l xpacks/@micro-os-plus/micro-os-plus-iii-cortexm
 ```
@@ -120,6 +120,13 @@ Applications must include both.
 The **micro-os-plus-iii-cortexm** source library is fully functional
 for Cortex-M devices.
 
+### Upgrading from 1.x
+
+Version 2.0.0 renames the CMake target `micro-os-plus::iii-cortexm` to
+`micro-os-plus::iii-architecture-cortexm`; the old name is no longer
+defined. Update the `target_link_libraries()` calls of the applications.
+The npm package name and the folder below `xpacks` are unchanged.
+
 Note: The next edition of the project (IVe) is currently work in progress,
 with the monolithic
 repository to be split into multiple separate source code libraries.
@@ -152,7 +159,9 @@ The source files to be added to the build are:
 
 #### Preprocessor definitions
 
-- none
+- none required;
+- `OS_DISABLE_CORTEXM7_ERRATUM_837070_WORKAROUND`, optional, to omit the
+  Cortex-M7 r0p1 erratum 837070 workaround.
 
 #### Compiler options
 
@@ -182,7 +191,7 @@ dependency with:
 ```cmake
 target_link_libraries(your-target PRIVATE
 
-  micro-os-plus::iii-cortexm
+  micro-os-plus::iii-architecture-cortexm
 )
 ```
 
@@ -196,18 +205,17 @@ target_link_libraries(your-target PRIVATE
 
 ### Limitations
 
-- only Armv6-M, Armv7-M and Armv7E-M are supported; Armv8-M and
-  Armv8.1-M are not supported yet;
+- the supported architectures are Armv6-M, Armv7-M, Armv7E-M, and
+  Armv8-M; the Armv8-M TrustZone security extension is not managed by
+  the port;
 - only GCC is tested; the port compiles with clang, but it was not
-  linked and run;
-- the Cortex-M7 r0p1 erratum 837070 (raising BASEPRI does not take
-  effect immediately) is not handled.
+  linked and run.
 
 ### Tests
 
 The tests are part of the portable part (`micro-os-plus-iii`, in the
-`tests` folder); they run on QEMU (Cortex-M0, M3, M4F and M7F) and on
-physical boards (STM32 Nucleo and Raspberry Pi Pico).
+`tests` folder); they run on QEMU (Cortex-M0, M3, M4F, M7F, and M33) and on
+physical boards (STM32 Nucleo, Raspberry Pi Pico, and Pico 2).
 
 ## License
 
