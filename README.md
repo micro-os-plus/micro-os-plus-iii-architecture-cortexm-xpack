@@ -62,7 +62,7 @@ xpm init # Add a package.json if not already present
 
 xpm install github:micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack#v2.0.0 --save-dev --copy
 
-ls -l xpacks/@micro-os-plus/micro-os-plus-iii-cortexm
+ls -l xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm
 ```
 
 Note: On Windows use `dir` and back-slashes.
@@ -91,7 +91,7 @@ git init # Unless already a Git project
 mkdir -p xpacks
 
 git submodule add https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack.git \
-  xpacks/@micro-os-plus/micro-os-plus-iii-cortexm
+  xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm
 ```
 
 ## Branches
@@ -117,7 +117,7 @@ Applications must include both.
 
 ### Status
 
-The **micro-os-plus-iii-cortexm** source library is fully functional
+The **micro-os-plus-iii-architecture-cortexm** source library is fully functional
 for Cortex-M devices.
 
 ### Upgrading from 1.x
@@ -125,7 +125,10 @@ for Cortex-M devices.
 Version 2.0.0 renames the CMake target `micro-os-plus::iii-cortexm` to
 `micro-os-plus::iii-architecture-cortexm`; the old name is no longer
 defined. Update the `target_link_libraries()` calls of the applications.
-The npm package name and the folder below `xpacks` are unchanged.
+The npm package is also renamed, from
+`@micro-os-plus/micro-os-plus-iii-cortexm` to
+`@micro-os-plus/micro-os-plus-iii-architecture-cortexm`, and with
+it the folder below `xpacks`; update the dependencies accordingly.
 
 Note: The next edition of the project (IVe) is currently work in progress,
 with the monolithic
@@ -170,19 +173,19 @@ The source files to be added to the build are:
 
 #### Dependencies
 
-- the µOS++ IIIe portable part, `@micro-os-plus/micro-os-plus-iii`
-  (the CMake target `micro-os-plus::iii`);
+- the µOS++ IIIe portable part, `@micro-os-plus/micro-os-plus-iii-rtos`
+  (the CMake target `micro-os-plus::iii-rtos`);
 - the CMSIS core and device headers (`<cmsis_device.h>`), provided
   by the application.
 
 #### CMake
 
-To integrate the **micro-os-plus-iii-cortexm** source library
+To integrate the **micro-os-plus-iii-architecture-cortexm** source library
 into a CMake application,
 add this folder to the build:
 
 ```cmake
-add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-cortexm")
+add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm")
 ```
 
 The result is an interface library that can be added as an application

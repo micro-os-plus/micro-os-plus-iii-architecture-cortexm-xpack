@@ -7,7 +7,7 @@
 # -----------------------------------------------------------------------------
 
 do_add_micro_os_plus_iii_cortexm_xpack() {
-  local pack_name='micro-os-plus-iii-cortexm'
+  local pack_name='micro-os-plus-iii-architecture-cortexm'
   do_tell_xpack "${pack_name}-xpack"
 
   do_select_pack_folder "ilg/${pack_name}.git"

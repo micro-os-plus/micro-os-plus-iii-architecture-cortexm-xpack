@@ -15,7 +15,7 @@
 
 # This file is intended to be used by applications via:
 #
-# `add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-cortexm")`
+# `add_subdirectory("xpacks/@micro-os-plus/micro-os-plus-iii-architecture-cortexm")`
 #
 # This creates libraries that can be linked to a target with:
 #
@@ -44,7 +44,7 @@ endif ()
 if (CMAKE_VERSION VERSION_LESS 3.20)
   message (
     FATAL_ERROR
-      "micro-os-plus-micro-os-plus-iii-cortexm requires CMake 3.20 or later;"
+      "@micro-os-plus/micro-os-plus-iii-architecture-cortexm requires CMake 3.20 or later;"
       "found ${CMAKE_VERSION}"
   )
 endif ()

@@ -5,7 +5,7 @@
   "copyright": "Copyright (c) 2022-2026 Liviu Ionescu. All rights reserved.",
   "cdlComponents": [
     {
-      "id": "micro-os-plus.iii.architecture-cortexm",
+      "id": "micro-os-plus.iii.architecture.cortexm",
       "display": "Cortex-M architecture",
       "description": "The Cortex-M architecture definitions",
       "publicIncludeFolders": [
