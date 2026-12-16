@@ -8,6 +8,11 @@ and close existing issues and pull requests.
 
 ## 2026-12-16
 
+- e0654a7 regenerate top commons
+- c1f83f5 reformat CMakeLists.txt with cmake-format
+- 4b8f476 cmake template: put message() on its own line
+- 15f3c19 2.0.0
+- e6e7f51 prepare v2.0.0
 * v2.0.0
 * **breaking**: the CMake target `micro-os-plus::iii-cortexm` is renamed
   to `micro-os-plus::iii-architecture-cortexm`
