@@ -14,7 +14,7 @@ npm-packages-helper/templates/common/CLAUDE-liquid.md.
 
 ## Project Overview
 
-This is the **Cortex-M Architecture** project, part of
+This is the **µOS++ IIIe Cortex-M Architecture** project, part of
 µOS++.
 
 ## General

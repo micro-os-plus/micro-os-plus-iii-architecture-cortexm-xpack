@@ -1,7 +1,7 @@
 {
-  "descriptiveName": "Cortex-M Architecture",
-  "permalinkName": "micro-os-plus-iii-architecture-cortexm",
-  "preferredName": "Cortex-M Architecture",
+  "descriptiveName": "µOS++ IIIe Cortex-M Architecture",
+  "permalinkName": "micro-os-plus-iii-architecture-cortexm-xpack",
+  "preferredName": "µOS++ IIIe Cortex-M Architecture",
   "githubActionsNodeVersions": [
     "24"
   ],

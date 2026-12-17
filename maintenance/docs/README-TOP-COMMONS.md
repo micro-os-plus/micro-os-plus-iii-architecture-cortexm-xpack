@@ -1,4 +1,4 @@
-# Generated files — Cortex-M Architecture
+# Generated files — µOS++ IIIe Cortex-M Architecture
 
 <!--
 DO NOT EDIT!

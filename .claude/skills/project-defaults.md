@@ -1,4 +1,4 @@
-# Defaults of the Project Facts — Cortex-M Architecture
+# Defaults of the Project Facts — µOS++ IIIe Cortex-M Architecture
 
 <!--
 DO NOT EDIT! Automatically generated from template file:

@@ -1,4 +1,4 @@
-# Rules Shared by the Review Skills — Cortex-M Architecture
+# Rules Shared by the Review Skills — µOS++ IIIe Cortex-M Architecture
 
 <!--
 DO NOT EDIT! Automatically generated from template file:

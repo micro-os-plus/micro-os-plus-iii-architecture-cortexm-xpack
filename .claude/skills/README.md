@@ -1,4 +1,4 @@
-# Agent Skills — Cortex-M Architecture
+# Agent Skills — µOS++ IIIe Cortex-M Architecture
 
 <!--
 DO NOT EDIT!
