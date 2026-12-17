@@ -6,7 +6,7 @@
   "cdlComponents": [
     {
       "id": "micro-os-plus.iii.architecture.cortexm",
-      "display": "Cortex-M architecture",
+      "display": "µOS++ IIIe Cortex-M architecture",
       "description": "The Cortex-M architecture definitions",
       "publicIncludeFolders": [
         "include"

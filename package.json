@@ -1,13 +1,13 @@
 {
   "name": "@micro-os-plus/micro-os-plus-iii-architecture-cortexm",
   "version": "2.0.0",
-  "description": "A source code library with µOS++ Cortex-M port",
+  "description": "A source code library with the µOS++ IIIe Cortex-M architecture port",
   "keywords": [
     "xpack",
-    "posix",
+    "cortex-m",
+    "arm",
     "µOS++",
-    "micro-os-plus",
-    "portable"
+    "micro-os-plus"
   ],
   "license": "MIT",
   "author": {

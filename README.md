@@ -2,7 +2,7 @@
 [![GitHub tag (latest by date)](https://img.shields.io/github/v/tag/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/tags/)
 [![license](https://img.shields.io/github/license/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack)](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/blob/xpack/LICENSE)
 
-# A source code library with the µOS++ Cortex-M port (an xpm/npm package)
+# A source code library with the µOS++ IIIe Cortex-M architecture port (an xpm/npm package)
 
 This project provides support for running µOS++ on Cortex-M devices.
 
