@@ -6,8 +6,17 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-17
+
+- 4b918ea regenerate top commons
+- e4248be regenerate top commons
+- 809e336 rename the package to include architecture
+- efeca6d regenerate top commons
+
 ## 2026-12-16
 
+- 7c6140f CHANGELOG: update
+- c22b6b5 regenerate top commons
 - e0654a7 regenerate top commons
 - c1f83f5 reformat CMakeLists.txt with cmake-format
 - 4b8f476 cmake template: put message() on its own line
