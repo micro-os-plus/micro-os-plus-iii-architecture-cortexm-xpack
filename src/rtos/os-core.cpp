@@ -464,7 +464,8 @@ namespace os
           trace::printf ("port::scheduler::%s() \n", __func__);
 #endif
 
-#if defined(__ARM_FP)
+// The vector extension (MVE) uses the FPU registers, with or without an FPU.
+#if defined(__ARM_FP) || defined(__ARM_FEATURE_MVE)
           // The FPU should have been enabled by
           // os_startup_initialize_hardware_early().
 #endif
@@ -842,7 +843,8 @@ PendSV_Handler (void)
       " mrs r0, psp \n"
       " isb \n"
 
-#if defined(__ARM_FP)
+// The vector extension (MVE) uses the FPU registers, with or without an FPU.
+#if defined(__ARM_FP) || defined(__ARM_FEATURE_MVE)
       // Is the thread using the FPU context?
       " tst lr, #0x10 \n"
       " it eq \n"
@@ -860,7 +862,8 @@ PendSV_Handler (void)
       // Restore the core registers r4-r11 and EXC_RETURN (lr).
       " ldmia r0!, {r4-r9, sl, fp, lr} \n"
 
-#if defined(__ARM_FP)
+// The vector extension (MVE) uses the FPU registers, with or without an FPU.
+#if defined(__ARM_FP) || defined(__ARM_FEATURE_MVE)
       // Is the thread using the FPU context?
       " tst lr, #0x10 \n"
       " it eq \n"

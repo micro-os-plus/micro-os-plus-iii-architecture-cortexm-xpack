@@ -54,15 +54,15 @@ namespace os
         greeting (void)
         {
           trace::printf ("Scheduler: µOS++ Cortex-M");
-// Mainline with DSP: v7E-M (M4, M7).
-#if (__ARM_ARCH_ISA_THUMB == 2) && defined(__ARM_FEATURE_DSP)
-          trace::putchar ('0' + __CORTEX_M); // M4/M7
+// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, M55, ...).
+#if (__ARM_ARCH_ISA_THUMB == 2)
+          trace::printf ("%u", __CORTEX_M);
 #if defined(__ARM_FP)
           trace::printf (" FP");
 #endif
-// Mainline without DSP: v7-M (M3).
-#elif (__ARM_ARCH_ISA_THUMB == 2)
-          trace::printf ("3");
+#if defined(__ARM_FEATURE_MVE)
+          trace::printf (" MVE");
+#endif
 // Baseline: v6-M (M0, M0+).
 #elif (__ARM_ARCH_ISA_THUMB == 1)
           trace::printf ("0/0+");

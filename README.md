@@ -217,8 +217,8 @@ target_link_libraries(your-target PRIVATE
 ### Tests
 
 The tests are part of the portable part (`micro-os-plus-iii`, in the
-`tests` folder); they run on QEMU (Cortex-M0, M3, M4F, M7F, and M33) and on
-physical boards (STM32 Nucleo, Raspberry Pi Pico, and Pico 2).
+`tests` folder); they run on QEMU (Cortex-M0, M3, M4F, M7F, M33, and
+M55) and on physical boards (STM32 Nucleo, Raspberry Pi Pico, and Pico 2).
 
 ## License
 
