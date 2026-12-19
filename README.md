@@ -120,6 +120,18 @@ Applications must include both.
 The **micro-os-plus-iii-architecture-cortexm** source library is fully functional
 for Cortex-M devices.
 
+### Upgrading from 2.x
+
+Version 3.0.0 requires the RTOS 8.0.0 or later, and the RTOS 8.0.0
+requires this version; update both packages together, otherwise the
+compilation fails.
+
+The reset handler, the exception handlers, the default hardware
+initialisation, and the trace output via ITM, which were in the RTOS, are
+now in the headers of this package. The lists of source files and of include
+folders do not change, and neither do the names of the handlers and the
+path `<cmsis-plus/cortexm/exception-handlers.h>`.
+
 ### Upgrading from 1.x
 
 Version 2.0.0 renames the CMake target `micro-os-plus::iii-cortexm` to
@@ -174,7 +186,7 @@ The source files to be added to the build are:
 #### Dependencies
 
 - the µOS++ IIIe portable part, `@micro-os-plus/micro-os-plus-iii-rtos`
-  (the CMake target `micro-os-plus::iii-rtos`);
+  (the CMake target `micro-os-plus::iii-rtos`), version 8.0.0 or later;
 - the CMSIS core and device headers (`<cmsis_device.h>`), provided
   by the application.
 
