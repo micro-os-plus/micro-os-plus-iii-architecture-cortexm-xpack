@@ -40,8 +40,6 @@
 #include <cmsis-plus/diag/trace.h>
 #include <cmsis-plus/cortexm/exception-handlers.h>
 
-#include <string.h>
-
 // ----------------------------------------------------------------------------
 
 #pragma GCC diagnostic push
@@ -264,184 +262,43 @@ is_semihosting (exception_stack_frame_t* frame, uint16_t opCode);
  * @param frame pointer to an exception stack frame.
  * @param opCode the 16-bin word of the BKPT instruction.
  * @return 1 if the instruction was a valid semihosting call; 0 otherwise.
+ *
+ * @details
+ * Only the access to the exception frame and the reset are specific to
+ * Cortex-M; the operations are emulated by the portable
+ * `os_semihosting_emulate_call()`.
  */
 int
 is_semihosting (exception_stack_frame_t* frame, uint16_t opCode)
 {
   uint16_t* pw = (uint16_t*)frame->pc;
-  if (*pw == opCode)
+  if (*pw != opCode)
     {
-      uint32_t r0 = frame->r0;
-#if defined(OS_DEBUG_SEMIHOSTING_FAULTS) \
-    || defined(OS_USE_SEMIHOSTING_SYSCALLS) \
-    || defined(OS_USE_TRACE_SEMIHOSTING_STDOUT)
-      uint32_t r1 = frame->r1;
-#endif
-#if defined(OS_USE_SEMIHOSTING_SYSCALLS) \
-    || defined(OS_USE_TRACE_SEMIHOSTING_STDOUT)
-      uint32_t* blk = (uint32_t*)r1;
-#endif
-
-#if defined(OS_DEBUG_SEMIHOSTING_FAULTS)
-      // trace_printf ("sh r0=%d\n", r0);
-#endif
-
-      switch (r0)
-        {
-
-#if defined(OS_USE_SEMIHOSTING_SYSCALLS)
-
-        case SEMIHOSTING_SYS_CLOCK:
-        case SEMIHOSTING_SYS_ELAPSED:
-        case SEMIHOSTING_SYS_FLEN:
-        case SEMIHOSTING_SYS_GET_CMDLINE:
-        case SEMIHOSTING_SYS_REMOVE:
-        case SEMIHOSTING_SYS_RENAME:
-        case SEMIHOSTING_SYS_SEEK:
-        case SEMIHOSTING_SYS_SYSTEM:
-        case SEMIHOSTING_SYS_TICKFREQ:
-        case SEMIHOSTING_SYS_TMPNAM:
-        case SEMIHOSTING_SYS_ISTTY:
-          // The call is not successful or not supported.
-          frame->r0 = (uint32_t)-1;
-          break;
-
-        case SEMIHOSTING_SYS_CLOSE:
-          // The call is successful.
-          frame->r0 = 0;
-          break;
-
-        case SEMIHOSTING_SYS_ERRNO:
-          // Should be the value of the C library errno variable.
-          frame->r0 = 0;
-          break;
-
-        case SEMIHOSTING_SYS_HEAPINFO:
-          blk[0] = 0; // heap_base
-          blk[1] = 0; // heap_limit
-          blk[2] = 0; // stack_base
-          blk[3] = 0; // stack_limit
-          break;
-
-        case SEMIHOSTING_SYS_ISERROR:
-          // 0 if the status word is not an error indication.
-          frame->r0 = 0;
-          break;
-
-        case SEMIHOSTING_SYS_READ:
-          // If R0 contains the same value as word 3, the call has
-          // failed and EOF is assumed.
-          frame->r0 = blk[2];
-          break;
-
-        case SEMIHOSTING_SYS_READC:
-          // The byte read from the console.
-          frame->r0 = '\0';
-          break;
-
-        case SEMIHOSTING_SYS_TIME:
-          // The number of seconds since 00:00 January 1, 1970.
-          frame->r0 = 0;
-          break;
-
-        case SEMIHOSTING_ReportException:
-
-          NVIC_SystemReset ();
-          // Should not reach here
-          return 0;
-
-#endif /* defined(OS_USE_SEMIHOSTING_SYSCALLS) */
-
-#if defined(OS_USE_SEMIHOSTING_SYSCALLS) \
-    || defined(OS_USE_TRACE_SEMIHOSTING_STDOUT)
-
-#define HANDLER_STDIN (1)
-#define HANDLER_STDOUT (2)
-#define HANDLER_STDERR (3)
-
-        case SEMIHOSTING_SYS_OPEN:
-          // Process only standard io/out/err and return 1/2/3
-          if (strcmp ((char*)blk[0], ":tt") == 0)
-            {
-              if ((blk[1] == 0))
-                {
-                  frame->r0 = HANDLER_STDIN;
-                  break;
-                }
-              else if (blk[1] == 4)
-                {
-                  frame->r0 = HANDLER_STDOUT;
-                  break;
-                }
-              else if (blk[1] == 8)
-                {
-                  frame->r0 = HANDLER_STDERR;
-                  break;
-                }
-            }
-          // The call is not successful or not supported.
-          frame->r0 = (uint32_t)-1;
-          break;
-
-        case SEMIHOSTING_SYS_WRITE:
-          // Silently ignore writes to stdout/stderr, fail on all other
-          // handler.
-          if ((blk[0] == HANDLER_STDOUT) || (blk[0] == HANDLER_STDERR))
-            {
-#if defined(OS_DEBUG_SEMIHOSTING_FAULTS)
-              frame->r0
-                  = (uint32_t)blk[2] - trace_write ((char*)blk[1], blk[2]);
-#else
-              frame->r0 = 0; // all sent, no more.
-#endif /* defined(OS_DEBUG_SEMIHOSTING_FAULTS) */
-            }
-          else
-            {
-              // If other handler, return the total number of bytes
-              // as the number of bytes that are not written.
-              frame->r0 = blk[2];
-            }
-          break;
-
-#endif /* defined(OS_USE_SEMIHOSTING_SYSCALLS) || \
-          defined(OS_USE_TRACE_SEMIHOSTING_STDOUT) */
-
-#if defined(OS_USE_SEMIHOSTING_SYSCALLS) \
-    || defined(OS_USE_TRACE_SEMIHOSTING_STDOUT) \
-    || defined(OS_USE_TRACE_SEMIHOSTING_DEBUG)
-
-        case SEMIHOSTING_SYS_WRITEC:
-#if defined(OS_DEBUG_SEMIHOSTING_FAULTS)
-          {
-            char ch = *((char*)r1);
-            trace_write (&ch, 1);
-          }
-#endif
-          // Register R0 is corrupted.
-          break;
-
-        case SEMIHOSTING_SYS_WRITE0:
-#if defined(OS_DEBUG_SEMIHOSTING_FAULTS)
-          {
-            char* p = ((char*)r1);
-            trace_write (p, strlen (p));
-          }
-#endif
-          // Register R0 is corrupted.
-          break;
-
-#endif /* semihosting */
-
-        default:
-          return 0;
-        }
-
-      // Alter the PC to make the exception returns to
-      // the instruction after the faulty BKPT.
-      frame->pc += 2;
-      return 1;
+      return 0;
     }
-  return 0;
+
+  uintptr_t result = frame->r0;
+  switch (os_semihosting_emulate_call (frame->r0, frame->r1, &result))
+    {
+    case os_semihosting_call_emulated:
+      break;
+
+    case os_semihosting_call_terminate:
+      NVIC_SystemReset ();
+      // Should not reach here
+      return 0;
+
+    case os_semihosting_call_unknown:
+    default:
+      return 0;
+    }
+
+  frame->r0 = result;
+
+  // Alter the PC to make the exception returns to
+  // the instruction after the faulty BKPT.
+  frame->pc += 2;
+  return 1;
 }
 
 #endif
