@@ -25,7 +25,7 @@
 #include <cmsis-plus/diag/trace.h>
 
 // TODO: Find a better way to include the ITM definitions (including
-// the entire vendor header is averkill).
+// the entire vendor header is overkill).
 #include <cmsis_device.h>
 
 // ----------------------------------------------------------------------------
@@ -40,7 +40,7 @@ namespace os
     initialize (void)
     {
       // For ITM no inits required.
-      // The debug registers are set the JTAG software.
+      // The debug registers are set by the JTAG software.
     }
 
     // ------------------------------------------------------------------------
@@ -62,6 +62,12 @@ namespace os
 #define OS_INTEGER_TRACE_ITM_STIMULUS_PORT (0)
 #endif
 
+#if defined(__GNUC__) // Both GCC and Clang, since Clang defines it too.
+#pragma GCC diagnostic push
+// The CMSIS `ITM` macro uses an old-style cast.
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+#endif // defined(__GNUC__)
+
     ssize_t
     write (const void* buf, std::size_t nbyte)
     {
@@ -70,7 +76,7 @@ namespace os
           return 0;
         }
 
-      const char* cbuf = (const char*)buf;
+      const char* cbuf = static_cast<const char*> (buf);
 
       for (size_t i = 0; i < nbyte; i++)
         {
@@ -80,7 +86,7 @@ namespace os
                   == 0))
             {
               // Return the number of sent characters (may be 0).
-              return (ssize_t)i;
+              return static_cast<ssize_t> (i);
             }
 
           // Wait until STIMx is ready...
@@ -88,12 +94,16 @@ namespace os
             ;
           // then send data, one byte at a time
           ITM->PORT[OS_INTEGER_TRACE_ITM_STIMULUS_PORT].u8
-              = (uint8_t)(*cbuf++);
+              = static_cast<uint8_t> (*cbuf++);
         }
 
       // All characters successfully sent.
-      return (ssize_t)nbyte;
+      return static_cast<ssize_t> (nbyte);
     }
+
+#if defined(__GNUC__)
+#pragma GCC diagnostic pop
+#endif // defined(__GNUC__)
 
 #else
 
