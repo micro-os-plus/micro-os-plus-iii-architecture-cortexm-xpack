@@ -130,6 +130,19 @@ namespace os
 
       namespace interrupts
       {
+        // All the interrupts with configurable priority, via PRIMASK.
+        inline void __attribute__ ((always_inline))
+        enable (void)
+        {
+          __enable_irq ();
+        }
+
+        inline void __attribute__ ((always_inline))
+        disable (void)
+        {
+          __disable_irq ();
+        }
+
         inline void __attribute__ ((always_inline))
         set_stack_limit (const void* bottom)
         {
