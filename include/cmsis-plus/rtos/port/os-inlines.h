@@ -68,6 +68,43 @@ namespace os
           return lock_state != state::unlocked;
         }
 
+        /**
+         * @details
+         * Thanks to the Cortex-M architecture, this is greatly
+         * simplified by the use of PendSV, which does the actual
+         * context switching.
+         *
+         * This routine only sets the PendSV request, the actual
+         * rescheduling is done in the PendSV_Handler.
+         *
+         * PendSV has the lowest priority, so in a handler it is taken when
+         * the outermost handler returns. In a thread, the barriers
+         * guarantee that it is taken before the next instruction.
+         *
+         * If interrupts are disabled, it can be invoked multiple
+         * times without a problem, the handler will be entered
+         * when interrupts are enabled.
+         *
+         * @note Can be invoked from Interrupt Service Routines.
+         */
+        inline void __attribute__ ((always_inline))
+        reschedule (void)
+        {
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wold-style-cast"
+          // Set PendSV to request a context switch.
+          SCB->ICSR = SCB_ICSR_PENDSVSET_Msk;
+#pragma GCC diagnostic pop
+
+          // The DSB/ISB are recommended by ARM after programming
+          // the control registers.
+          // (Application Note 321: ARM Cortex-M Programming Guide to
+          // Memory Barrier Instructions)
+          // http://infocenter.arm.com/help/topic/com.arm.doc.dai0321a/DAI0321A_programming_guide_memory_barriers_for_m_profile.pdf
+          __DSB ();
+          __ISB ();
+        }
+
         inline void __attribute__ ((always_inline))
         wait_for_interrupt (void)
         {

@@ -557,12 +557,8 @@ namespace os
           // Set PendSV interrupt priority to the lowest level (highest value).
           NVIC_SetPriority (PendSV_IRQn, (1UL << __NVIC_PRIO_BITS) - 1UL);
 
-          // Select the first thread, as the context switch would do
-          // (unlink_head() also marks it as running).
-          rtos::scheduler::internal_set_current_thread (
-              rtos::scheduler::ready_threads_list_.unlink_head ());
-
-          instrumentation::thread::active (rtos::scheduler::current_thread ());
+          // Select the first thread, as the context switch would do.
+          rtos::scheduler::internal_select_first_thread ();
 
           // Entering the first thread is not counted as a context switch
           // (as in the POSIX port). The statistics and the CPU cycles
@@ -652,83 +648,6 @@ namespace os
 
         // --------------------------------------------------------------------
 
-        /**
-         * @brief Reschedule the next thread.
-         *
-         * @details
-         * Thanks to the Cortex-M architecture, this is greatly
-         * simplified by the use of PendSV, which does the actual
-         * context switching.
-         *
-         * This routine only sets the PendSV request, the actual
-         * rescheduling is done in the PendSV_Handler.
-         *
-         * If interrupts are disabled, it can be invoked multiple
-         * times without a problem, the handler will be entered
-         * when interrupts are enabled.
-         *
-         * @note Can be invoked from Interrupt Service Routines.
-         */
-
-        void
-        reschedule (void)
-        {
-          // Before the scheduler is started there is nothing to switch
-          // to; threads created by static constructors only become
-          // ready, and run after scheduler::start(). The core sets the
-          // started flag before calling port::scheduler::start().
-          if (!rtos::scheduler::started ())
-            {
-              return;
-            }
-
-          if (rtos::scheduler::locked ())
-            {
-              // Remember the request; the core performs it when the
-              // scheduler is unlocked.
-              os::rtos::scheduler::is_reschedule_pending = true;
-#if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
-              trace::printf ("port::scheduler::%s() %s deferred\n", __func__,
-                             rtos::scheduler::current_thread ()->name ());
-#endif
-              return;
-            }
-
-          if (rtos::interrupts::in_handler_mode ()
-              && !rtos::scheduler::preemptive ())
-            {
-#if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
-              trace::printf ("port::scheduler::%s() %s nop\n", __func__,
-                             rtos::scheduler::current_thread ()->name ());
-#endif
-              return;
-            }
-
-#if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
-          trace::printf ("port::scheduler::%s()\n", __func__);
-#endif
-
-          instrumentation::scheduler::reschedule ();
-
-          os::rtos::scheduler::is_reschedule_pending = true;
-
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wold-style-cast"
-          // Set PendSV to request a context switch.
-          SCB->ICSR = SCB_ICSR_PENDSVSET_Msk;
-#pragma GCC diagnostic pop
-
-          // The DSB/ISB are recommended by ARM after programming
-          // the control registers.
-          // (Application Note 321: ARM Cortex-M Programming Guide to
-          // Memory Barrier Instructions)
-          // http://infocenter.arm.com/help/topic/com.arm.doc.dai0321a/DAI0321A_programming_guide_memory_barriers_for_m_profile.pdf
-          __DSB ();
-          __ISB ();
-        }
-
-        // --------------------------------------------------------------------
-
         // Give switch_stacks() (declared in the portable part) a fixed
         // assembler name, so that it can be called from the basic
         // assembly code of PendSV_Handler(); it must precede the
@@ -799,7 +718,7 @@ namespace os
           // but without it the semaphore stress test sometimes fails
           // on debug, so better safe than sorry.
 
-          os::rtos::scheduler::is_reschedule_pending = false;
+          rtos::scheduler::internal_clear_reschedule_pending ();
 
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wold-style-cast"
