@@ -382,6 +382,62 @@ namespace os
       {
         state_t lock_state;
 
+        /**
+         * @brief Display the configuration of the port.
+         *
+         * @details
+         * Called by the default `main()`, before the scheduler is
+         * initialised. It shows the core, the scheduler settings, the
+         * system clock, and the size of the interrupt stack, on the
+         * trace channel.
+         */
+        void
+        greeting (void)
+        {
+          trace::printf ("Scheduler: µOS++ Cortex-M");
+// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, M55, ...).
+#if (__ARM_ARCH_ISA_THUMB == 2)
+          trace::printf ("%u", __CORTEX_M);
+#if defined(__ARM_FP)
+          trace::printf (" FP");
+#endif
+#if defined(__ARM_FEATURE_MVE)
+          trace::printf (" MVE");
+#endif
+// Baseline: v6-M (M0, M0+).
+#elif (__ARM_ARCH_ISA_THUMB == 1)
+          trace::printf ("0/0+");
+#else
+#error "Not yet implemented for this architecture."
+#endif
+          trace::printf (", preemptive");
+// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
+#if (__ARM_ARCH_ISA_THUMB == 2) \
+    && defined(OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY)
+          trace::printf (", BASEPRI(%u)",
+                         OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY);
+#else
+          trace::printf (", DI/EI");
+#endif
+#if defined(OS_EXCLUDE_RTOS_IDLE_SLEEP)
+          trace::printf (", no WFI");
+#else
+          trace::printf (", WFI");
+#endif
+          trace::puts ("");
+
+          // At this stage the system clock should have already been configured
+          // at high speed by __initialise_hardware().
+          trace::printf ("System clock: %u Hz\n", SystemCoreClock);
+
+          // Computed from the linker symbols, since interrupts::stack()
+          // is set only later, by start(), where it cannot be displayed,
+          // because the interrupts are disabled.
+          trace::printf ("Interrupts stack size: %u bytes\n",
+                         static_cast<size_t> (&__stack - &_Heap_Limit)
+                             * sizeof (__stack));
+        }
+
         result_t
         initialize (void)
         {

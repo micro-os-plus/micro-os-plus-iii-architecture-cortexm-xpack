@@ -50,46 +50,6 @@ namespace os
       namespace scheduler
       {
 
-        inline void __attribute__ ((always_inline))
-        greeting (void)
-        {
-          trace::printf ("Scheduler: µOS++ Cortex-M");
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, M55, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2)
-          trace::printf ("%u", __CORTEX_M);
-#if defined(__ARM_FP)
-          trace::printf (" FP");
-#endif
-#if defined(__ARM_FEATURE_MVE)
-          trace::printf (" MVE");
-#endif
-// Baseline: v6-M (M0, M0+).
-#elif (__ARM_ARCH_ISA_THUMB == 1)
-          trace::printf ("0/0+");
-#else
-#error "Not yet implemented for this architecture."
-#endif
-          trace::printf (", preemptive");
-// Mainline: v7-M, v7E-M, v8-M Main, v8.1-M (M3, M4, M7, M33, ...).
-#if (__ARM_ARCH_ISA_THUMB == 2) \
-    && defined(OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY)
-          trace::printf (", BASEPRI(%u)",
-                         OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY);
-#else
-          trace::printf (", DI/EI");
-#endif
-#if defined(OS_EXCLUDE_RTOS_IDLE_SLEEP)
-          trace::printf (", no WFI");
-#else
-          trace::printf (", WFI");
-#endif
-          trace::puts ("");
-
-          // At this stage the system clock should have already been configured
-          // at high speed by __initialise_hardware().
-          trace::printf ("System clock: %u Hz\n", SystemCoreClock);
-        }
-
         inline port::scheduler::state_t __attribute__ ((always_inline))
         lock (void)
         {
