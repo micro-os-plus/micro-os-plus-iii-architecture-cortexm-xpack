@@ -502,10 +502,10 @@ namespace os
 
           // Select the first thread, as the context switch would do
           // (unlink_head() also marks it as running).
-          rtos::scheduler::current_thread_
-              = rtos::scheduler::ready_threads_list_.unlink_head ();
+          rtos::scheduler::internal_set_current_thread (
+              rtos::scheduler::ready_threads_list_.unlink_head ());
 
-          instrumentation::thread::active (rtos::scheduler::current_thread_);
+          instrumentation::thread::active (rtos::scheduler::current_thread ());
 
           // Entering the first thread is not counted as a context switch
           // (as in the POSIX port). The statistics and the CPU cycles
@@ -516,12 +516,12 @@ namespace os
 
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
           trace::printf ("port::scheduler::%s() to %s\n", __func__,
-                         rtos::scheduler::current_thread_->name ());
+                         rtos::scheduler::current_thread ()->name ());
 #endif
 
           // The initial context, as created by context::create().
           stack::frame_t* f = reinterpret_cast<stack::frame_t*> (
-              rtos::scheduler::current_thread_->context_.port_.stack_ptr);
+              rtos::scheduler::current_thread ()->context_.port_.stack_ptr);
 
           // The thread stack after the frame is discarded, as after
           // the exception return.
@@ -529,7 +529,7 @@ namespace os
 
           // Enable the hardware check of the first thread stack, if
           // available; it is not used before Thread mode uses PSP.
-          set_thread_stack_limit (rtos::scheduler::current_thread_);
+          set_thread_stack_limit (rtos::scheduler::current_thread ());
 
           // Thread mode uses PSP (CONTROL.SPSEL=1); no FP context is
           // active, as with the initial EXC_RETURN.
@@ -632,7 +632,7 @@ namespace os
               os::rtos::scheduler::is_reschedule_pending = true;
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
               trace::printf ("port::scheduler::%s() %s deferred\n", __func__,
-                             rtos::scheduler::current_thread_->name ());
+                             rtos::scheduler::current_thread ()->name ());
 #endif
               return;
             }
@@ -642,7 +642,7 @@ namespace os
             {
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
               trace::printf ("port::scheduler::%s() %s nop\n", __func__,
-                             rtos::scheduler::current_thread_->name ());
+                             rtos::scheduler::current_thread ()->name ());
 #endif
               return;
             }
@@ -749,7 +749,7 @@ namespace os
           SCB->ICSR = SCB_ICSR_PENDSVCLR_Msk;
 #pragma GCC diagnostic pop
 
-          rtos::thread* old_thread = rtos::scheduler::current_thread_;
+          rtos::thread* old_thread = rtos::scheduler::current_thread ();
 
           // Save the current SP in the initial context.
           old_thread->context_.port_.stack_ptr = sp;
@@ -763,15 +763,15 @@ namespace os
 
 #if defined(OS_TRACE_RTOS_THREAD_CONTEXT)
           trace::printf ("port::scheduler::%s() to %s\n", __func__,
-                         rtos::scheduler::current_thread_->name ());
+                         rtos::scheduler::current_thread ()->name ());
 #endif
 
           // Prepare a local copy of the new thread SP.
           stack::element_t* out_sp
-              = rtos::scheduler::current_thread_->context_.port_.stack_ptr;
+              = rtos::scheduler::current_thread ()->context_.port_.stack_ptr;
 
           // Set the hardware stack limit of the new thread, if available.
-          set_thread_stack_limit (rtos::scheduler::current_thread_);
+          set_thread_stack_limit (rtos::scheduler::current_thread ());
 
 #if (__ARM_ARCH_ISA_THUMB == 2) \
     && defined(OS_INTEGER_RTOS_CRITICAL_SECTION_INTERRUPT_PRIORITY)
