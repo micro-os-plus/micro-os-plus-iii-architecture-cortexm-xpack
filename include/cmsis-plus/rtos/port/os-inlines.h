@@ -125,7 +125,11 @@ namespace os
           // exception frame, and the processor locks up.
           // SCB->CCR |= SCB_CCR_STKOFHFNMIGN_Msk; the CMSIS `SCB` macro
           // uses an old-style cast, rejected by the C++ warnings.
-          *reinterpret_cast<volatile uint32_t*> (0xE000ED14UL) |= (1UL << 10);
+          // Not a compound assignment, deprecated by C++20 for volatile
+          // objects; GCC 11 warns about it.
+          volatile uint32_t* const ccr
+              = reinterpret_cast<volatile uint32_t*> (0xE000ED14UL);
+          *ccr = *ccr | (1UL << 10);
 #endif
 #else
           (void)bottom;

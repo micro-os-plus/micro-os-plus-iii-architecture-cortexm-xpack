@@ -94,7 +94,10 @@ extern "C"
   os_port_debug_keep_accessible (void)
   {
     // SCB->SCR &= ~SCB_SCR_SLEEPDEEP_Msk
-    *((volatile uint32_t*)0xE000ED10UL) &= ~(1UL << 2);
+    // Not a compound assignment, deprecated by C++20 for volatile objects;
+    // GCC 11 warns about it.
+    volatile uint32_t* const scr = (volatile uint32_t*)0xE000ED10UL;
+    *scr = *scr & ~(1UL << 2);
   }
 
   // --------------------------------------------------------------------------
