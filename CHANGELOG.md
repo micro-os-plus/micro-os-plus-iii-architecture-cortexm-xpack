@@ -6,8 +6,30 @@ Please check
 [GitHub](https://github.com/micro-os-plus/micro-os-plus-iii-architecture-cortexm-xpack/issues)
 and close existing issues and pull requests.
 
+## 2026-12-20
+
+- 2f0ba7d use the scheduler functions of the RTOS
+- bf05931 avoid the compound volatile assignments
+- 7bfaecd test the value of the OS_BOOL_* macro
+- 65c8e11 display the size of the interrupt stack
+- 8e7eabf use the accessor for the current thread
+- 454794e document the code moved from the RTOS
+- 3f83304 use the semihosting emulation of the RTOS
+- 5549cc0 add the startup code from the RTOS
+- 6153420 trace-itm.h: avoid the old-style casts
+- 7cc4c60 add the ITM trace from the RTOS
+- c02f675 extend the port contract
+
+## 2026-12-19
+
+- b9f42cc save the FPU registers when only MVE is used
+
 ## 2026-12-17
 
+- a5653c9 README-MAINTAINER.md: use npm run npm-pack
+- 72086fa align the description, the keywords, and the names
+- 83c8770 2.0.0
+- 6561725 prepare v2.0.0
 - 4b918ea regenerate top commons
 - e4248be regenerate top commons
 - 809e336 rename the package to include architecture
